@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SquadSync AI - AI Match</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div>
+            <h1>🤝 TeamSync AI</h1>
+            <p>AI Team Matching</p>
+        </div>
+
+        <button
+            class="logout-btn"
+            onclick="window.location.href='index.html'">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="ai-page">
+
+        <div class="ai-title">
+
+            <div class="ai-icon">🤖</div>
+
+            <h2>AI Team Matcher</h2>
+
+            <p>
+                Find the best teammates for your project
+            </p>
+
+        </div>
+
+
+        <!-- AI FORM -->
+
+        <div class="ai-form">
+
+            <h2>💡 Project Details</h2>
+
+
+            <label>Project Idea</label>
+
+            <textarea
+                id="aiProject"
+                placeholder="Enter your project idea"></textarea>
+
+
+            <label>Your Skills</label>
+
+            <input
+                type="text"
+                id="aiSkills"
+                placeholder="Example: Python, Flutter">
+
+
+            <label>Skills You Need</label>
+
+            <input
+                type="text"
+                id="neededSkills"
+                placeholder="Example: AI/ML, UI/UX, IoT">
+
+
+            <label>Team Members Required</label>
+
+            
+
+<input
+    type="number"
+    id="requiredMembers"
+    placeholder="Enter number of members"
+    min="1"
+    max="5"
+    required
+>
+
+            <button
+                class="find-btn"
+                onclick="findMatches()">
+
+                🤖 Find Matches
+
+            </button>
+
+        </div>
+
+
+        <!-- MATCH RESULTS -->
+
+        <div
+            id="matchResults"
+            class="match-results">
+
+            <h2>✨ Recommended Students</h2>
+
+            <p>
+                AI found these students based on your requirements.
+            </p>
+
+
+            <!-- PRIYA -->
+
+            <div class="match-card">
+
+                <div class="match-person">
+
+                    <div class="match-avatar">
+                        👩🏻‍💻
+                    </div>
+
+                    <div>
+
+                        <h3>Priya</h3>
+
+                        <p>
+                            AI & DS • 2nd Year
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="match-score">
+
+                    <strong>92%</strong>
+
+                    <span>Match</span>
+
+                </div>
+
+
+                <div class="match-details">
+
+                    <p>
+                        💡 AI Healthcare Assistant
+                    </p>
+
+                    <p>
+                        🛠 Python • AI/ML • UI/UX
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="priyaBtn"
+                    onclick="sendAIRequest('Priya', 'priyaBtn')">
+
+                    Send Request
+
+                </button>
+
+            </div>
+
+
+            <!-- ARUN -->
+
+            <div class="match-card">
+
+                <div class="match-person">
+
+                    <div class="match-avatar">
+                        👨🏻‍💻
+                    </div>
+
+                    <div>
+
+                        <h3>Arun</h3>
+
+                        <p>
+                            CSE • 2nd Year
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="match-score">
+
+                    <strong>87%</strong>
+
+                    <span>Match</span>
+
+                </div>
+
+
+                <div class="match-details">
+
+                    <p>
+                        💡 Smart Agriculture System
+                    </p>
+
+                    <p>
+                        🛠 Python • IoT • Arduino
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="arunBtn"
+                    onclick="sendAIRequest('Arun', 'arunBtn')">
+
+                    Send Request
+
+                </button>
+
+            </div>
+
+
+            <!-- DIVYA -->
+
+            <div class="match-card">
+
+                <div class="match-person">
+
+                    <div class="match-avatar">
+                        👩🏻‍💻
+                    </div>
+
+                    <div>
+
+                        <h3>Divya</h3>
+
+                        <p>
+                            ECE • 3rd Year
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="match-score">
+
+                    <strong>81%</strong>
+
+                    <span>Match</span>
+
+                </div>
+
+
+                <div class="match-details">
+
+                    <p>
+                        💡 IoT Based Safety System
+                    </p>
+
+                    <p>
+                        🛠 IoT • Arduino • Java
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="divyaBtn"
+                    onclick="sendAIRequest('Divya', 'divyaBtn')">
+
+                    Send Request
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="ai-navigation">
+
+            <button
+                onclick="window.location.href='students.html'">
+
+                👥 Students
+
+            </button>
+
+
+            <button
+                onclick="window.location.href='team.html'">
+
+                🤝 My Team
+
+            </button>
+
+
+            <button
+                onclick="window.location.href='about.html'">
+
+                ℹ️ About
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function findMatches() {
+
+            var project =
+                document.getElementById("aiProject").value;
+
+            var skills =
+                document.getElementById("aiSkills").value;
+
+            var needed =
+                document.getElementById("neededSkills").value;
+
+            if (
+                project.trim() === "" ||
+                skills.trim() === "" ||
+                needed.trim() === ""
+            ) {
+
+                alert("Please fill all the details.");
+
+                return;
+            }
+
+
+            document.getElementById("matchResults").style.display =
+                "block";
+
+
+            document.getElementById("matchResults")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        function sendAIRequest(name, buttonId) {
+
+            localStorage.setItem(
+                "request_" + name,
+                "pending"
+            );
+
+
+            var button =
+                document.getElementById(buttonId);
+
+
+            button.innerText =
+                "✓ Request Sent";
+
+
+            button.disabled = true;
+
+
+            button.style.background =
+                "#168c55";
+
+
+            alert(
+                "Request sent to " + name + " 🤝"
+            );
+
+        }
+
+    </script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

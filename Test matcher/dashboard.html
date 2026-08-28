@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TeamSync AI - Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="top-header">
+
+    <div>
+        <h1>🤝 TeamSync AI</h1>
+        <p>Student Profile</p>
+    </div>
+
+    <button
+        class="logout-btn"
+        onclick="window.location.href='index.html'">
+
+        Logout
+
+    </button>
+
+</header>
+
+
+
+<main class="dashboard-page">
+
+
+    <div class="dashboard-title">
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+        <h2>Complete Your Profile</h2>
+
+        <p>
+            Tell us about yourself and your project.
+        </p>
+
+    </div>
+
+
+
+    <div class="profile-form">
+
+
+        <!-- NAME -->
+
+        <label>Student Name</label>
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+        >
+
+
+
+        <!-- DEPARTMENT -->
+
+        <label>Department</label>
+
+        <select id="department">
+
+            <option value="">
+                Select Department
+            </option>
+
+            <option value="AI & DS">
+                AI & DS
+            </option>
+
+            <option value="CSE">
+                CSE
+            </option>
+
+            <option value="ECE">
+                ECE
+            </option>
+
+            <option value="EEE">
+                EEE
+            </option>
+
+            <option value="MECH">
+                Mechanical
+            </option>
+
+            <option value="CIVIL">
+                Civil
+            </option>
+
+        </select>
+
+
+
+        <!-- YEAR -->
+
+        <label>Year</label>
+
+        <select id="year">
+
+            <option value="">
+                Select Year
+            </option>
+
+            <option value="1st Year">
+                1st Year
+            </option>
+
+            <option value="2nd Year">
+                2nd Year
+            </option>
+
+            <option value="3rd Year">
+                3rd Year
+            </option>
+
+            <option value="4th Year">
+                4th Year
+            </option>
+
+        </select>
+
+
+
+        <!-- PROJECT -->
+
+        <label>💡 Your Project Idea</label>
+
+        <textarea
+            id="projectIdea"
+            placeholder="Enter your project idea"
+        ></textarea>
+
+
+
+        <!-- SKILLS -->
+
+        <label>🛠️ Your Skills</label>
+
+
+        <div class="skills-box">
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="Python">
+                Python
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="Java">
+                Java
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="C / C++">
+                C / C++
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="Flutter">
+                Flutter
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="Web Development">
+                Web Development
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="AI / ML">
+                AI / ML
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="UI / UX">
+                UI / UX
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="IoT">
+                IoT
+            </label>
+
+
+            <label class="skill">
+                <input
+                    type="checkbox"
+                    value="Arduino">
+                Arduino
+            </label>
+
+
+            <!-- OTHER -->
+
+            <label class="skill">
+
+                <input
+                    type="checkbox"
+                    id="otherSkillCheck"
+                    value="Other"
+                    onchange="showOtherSkill()">
+
+                Other
+
+            </label>
+
+        </div>
+
+
+
+        <!-- OTHER SKILL -->
+
+        <div
+            id="otherSkillBox"
+            style="display:none;">
+
+            <label>
+                Enter Your Skill
+            </label>
+
+            <input
+                type="text"
+                id="otherSkill"
+                placeholder="Example: Photoshop, Video Editing"
+            >
+
+        </div>
+
+
+
+        <!-- TEAM SIZE -->
+
+        <label>
+            👥 How many team members do you need?
+        </label>
+
+        <input
+            type="number"
+            id="teamSize"
+            min="1"
+            max="5"
+            placeholder="Enter number (1 - 5)"
+        >
+
+
+
+        <!-- DONE -->
+
+        <button
+            type="button"
+            onclick="saveProfile()">
+
+            ✓ Done
+
+        </button>
+
+
+    </div>
+
+
+</main>
+
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+
+window.showOtherSkill = function () {
+
+    const check =
+        document.getElementById("otherSkillCheck");
+
+    const box =
+        document.getElementById("otherSkillBox");
+
+    if (check.checked) {
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+        document.getElementById("otherSkill").value = "";
+    }
+};
+
+
+window.saveProfile = async function () {
+
+    const name =
+        document.getElementById("studentName").value.trim();
+
+    const department =
+        document.getElementById("department").value;
+
+    const year =
+        document.getElementById("year").value;
+
+    const projectIdea =
+        document.getElementById("projectIdea").value.trim();
+
+    const teamSize =
+        document.getElementById("teamSize").value;
+
+
+    if (name === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (department === "") {
+        alert("Please select your department.");
+        return;
+    }
+
+    if (year === "") {
+        alert("Please select your year.");
+        return;
+    }
+
+    if (projectIdea === "") {
+        alert("Please enter your project idea.");
+        return;
+    }
+
+    if (teamSize === "" || teamSize < 1) {
+        alert("Please enter team members.");
+        return;
+    }
+
+
+    let skills = [];
+
+    document.querySelectorAll(
+        '.skills-box input[type="checkbox"]:checked'
+    ).forEach(function (input) {
+
+        if (input.value !== "Other") {
+            skills.push(input.value);
+        }
+
+    });
+
+
+    const otherCheck =
+        document.getElementById("otherSkillCheck");
+
+    const otherSkill =
+        document.getElementById("otherSkill");
+
+
+    if (
+        otherCheck.checked &&
+        otherSkill.value.trim() !== ""
+    ) {
+        skills.push(otherSkill.value.trim());
+    }
+
+
+    try {
+
+        await addDoc(
+            collection(db, "students"),
+            {
+                name: name,
+                department: department,
+                year: year,
+                projectIdea: projectIdea,
+                skills: skills,
+                teamSize: Number(teamSize),
+                createdAt: serverTimestamp()
+            }
+        );
+
+        alert("Profile saved successfully! 🎉");
+
+        window.location.href = "students.html";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Error: " + error.message);
+
+    }
+
+};
+
+</script>
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>

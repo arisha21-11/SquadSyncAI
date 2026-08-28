@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamSync AI - My Team</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div>
+            <h1>🤝 TeamSync AI</h1>
+            <p>My Team</p>
+        </div>
+
+        <button class="logout-btn" onclick="window.location.href='index.html'">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="team-page">
+
+        <div class="team-header">
+            <h2>👥 My Team</h2>
+            <p>Manage your team members and requests</p>
+        </div>
+
+
+        <!-- TEAM INFO -->
+
+        <div class="team-info-card">
+
+            <h2>🚀 Team Titans</h2>
+
+            <p>
+                <strong>Project:</strong>
+                Smart Healthcare Assistant
+            </p>
+
+            <p>
+                <strong>Required Members:</strong>
+                4
+            </p>
+
+            <div class="member-count">
+                👥 <span id="memberCount">2</span> / 4 Members
+            </div>
+
+            <p id="membersNeeded" class="members-needed">
+                Need 2 more members
+            </p>
+
+        </div>
+
+
+        <!-- CURRENT MEMBERS -->
+
+        <h2 class="section-title">
+            👨‍👩‍👧‍👦 Current Members
+        </h2>
+
+        <div class="members-grid">
+
+            <div class="member-card">
+
+                <div class="member-icon">👩🏻‍💻</div>
+
+                <h3>You</h3>
+
+                <p>AI & DS • 2nd Year</p>
+
+                <span>Python • Flutter</span>
+
+            </div>
+
+
+            <div class="member-card">
+
+                <div class="member-icon">👨🏻‍💻</div>
+
+                <h3>Arun</h3>
+
+                <p>CSE • 2nd Year</p>
+
+                <span>Python • IoT</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- REQUEST -->
+
+        <h2 class="section-title">
+            📩 Team Requests
+        </h2>
+
+
+        <div class="request-card" id="priyaRequest">
+
+            <div class="request-profile">
+
+                <div class="member-icon">
+                    👩🏻‍💻
+                </div>
+
+                <div>
+
+                    <h3>Priya</h3>
+
+                    <p>AI & DS • 2nd Year</p>
+
+                    <p>🛠 Python • AI/ML • UI/UX</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="request-buttons">
+
+                <button
+                    class="accept-btn"
+                    onclick="acceptPriya()">
+                    ✓ Accept
+                </button>
+
+                <button
+                    class="reject-btn"
+                    onclick="rejectPriya()">
+                    ✕ Reject
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="team-actions">
+
+            <button onclick="window.location.href='students.html'">
+                👥 Find Students
+            </button>
+
+            <button onclick="window.location.href='ai-match.html'">
+                🤖 AI Team Match
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function acceptPriya() {
+
+            // Priya request box remove
+            document.getElementById("priyaRequest").style.display = "none";
+
+            // Member count change
+            document.getElementById("memberCount").innerText = "3";
+
+            // Members needed change
+            document.getElementById("membersNeeded").innerText =
+                "Need 1 more member";
+
+            alert("Priya accepted into your team! 🎉");
+        }
+
+
+        function rejectPriya() {
+
+            // Priya request box remove
+            document.getElementById("priyaRequest").style.display = "none";
+
+            alert("Priya's request rejected.");
+        }
+
+    </script>
+<script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeamSync AI - Register</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <div class="logo">🤝</div>
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Join TeamSync AI
+            </p>
+
+
+            <form onsubmit="registerUser(event)">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    required
+                >
+
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <p class="register-text">
+
+                Already have an account?
+
+                <a href="index.html">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function registerUser(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document.getElementById("registerEmail").value;
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+
+            if (password !== confirmPassword) {
+
+                alert("Passwords do not match!");
+
+                return;
+            }
+
+
+            // Save account temporarily
+
+            localStorage.setItem(
+                "registeredEmail",
+                email
+            );
+
+            localStorage.setItem(
+                "registeredPassword",
+                password
+            );
+
+
+            alert("Account created successfully! 🎉");
+
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+<script src="script.js"></script>
+</body>
+
+</html>

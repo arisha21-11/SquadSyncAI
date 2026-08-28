@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquadSync AI - Students</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div>
+            <h1>🤝 SquadSync AI</h1>
+            <p>Find students for your team</p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+
+    <main class="students-page">
+
+        <div class="page-title">
+            <h2>👥 Other Students</h2>
+            <p>Explore students, their skills and project ideas.</p>
+        </div>
+
+
+        <div class="student-grid">
+
+            <!-- Student 1 -->
+            <div class="student-card">
+
+                <div class="student-icon">👩🏻‍💻</div>
+
+                <h3>Priya</h3>
+
+                <p>🎓 AI & DS • 2nd Year</p>
+
+                <div class="info">
+                    <strong>💡 Project Idea</strong>
+                    <p>AI Based Healthcare Assistant</p>
+                </div>
+
+                <div class="info">
+                    <strong>🛠 Skills</strong>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>AI / ML</span>
+                        <span>UI / UX</span>
+                    </div>
+                </div>
+
+                <p class="team-status">👥 Team: 2 / 4</p>
+
+                <button
+    id="priyaJoinBtn"
+    onclick="sendJoinRequest('Priya', 'priyaJoinBtn')">
+    Send Join Request
+</button>
+
+            </div>
+
+
+            <!-- Student 2 -->
+            <div class="student-card">
+
+                <div class="student-icon">👨🏻‍💻</div>
+
+                <h3>Arun</h3>
+
+                <p>🎓 CSE • 2nd Year</p>
+
+                <div class="info">
+                    <strong>💡 Project Idea</strong>
+                    <p>Smart Agriculture System</p>
+                </div>
+
+                <div class="info">
+                    <strong>🛠 Skills</strong>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>IoT</span>
+                        <span>Arduino</span>
+                    </div>
+                </div>
+
+                <p class="team-status">👥 Team: 3 / 4</p>
+
+                <button
+    id="arunJoinBtn"
+    onclick="sendJoinRequest('Arun', 'arunJoinBtn')">
+    Send Join Request
+</button>
+            </div>
+
+
+            <!-- Student 3 -->
+            <div class="student-card">
+
+                <div class="student-icon">👩🏻‍💻</div>
+
+                <h3>Divya</h3>
+
+                <p>🎓 ECE • 3rd Year</p>
+
+                <div class="info">
+                    <strong>💡 Project Idea</strong>
+                    <p>IoT Based Safety System</p>
+                </div>
+
+                <div class="info">
+                    <strong>🛠 Skills</strong>
+
+                    <div class="tags">
+                        <span>IoT</span>
+                        <span>Arduino</span>
+                        <span>Java</span>
+                    </div>
+                </div>
+
+                <p class="team-status">👥 Team: 1 / 4</p>
+
+              <button
+    id="divyaJoinBtn"
+    onclick="sendJoinRequest('Divya', 'divyaJoinBtn')">
+    Send Join Request
+</button>
+
+            </div>
+
+        </div>
+
+
+        <div class="navigation">
+
+            <button onclick="window.location.href='team.html'">
+                🤝 My Team
+            </button>
+
+            <button onclick="window.location.href='ai-match.html'">
+                🤖 AI Team Match
+            </button>
+
+            <button onclick="window.location.href='about.html'">
+                ℹ️ About
+            </button>
+
+        </div>
+
+    </main>
+<script>
+
+
+function sendJoinRequest(name, buttonId) {
+
+    const currentStatus =
+        localStorage.getItem("joinRequest_" + name);
+
+    const button =
+        document.getElementById(buttonId);
+
+
+    // Already sent → cancel request
+
+    if (currentStatus === "sent") {
+
+        localStorage.removeItem(
+            "joinRequest_" + name
+        );
+
+        button.innerText =
+            "Send Join Request";
+
+        button.disabled = false;
+
+        button.style.background =
+            "";
+
+        alert(
+            "Request to " + name + " cancelled."
+        );
+
+        return;
+    }
+
+
+    // Send new request
+
+    localStorage.setItem(
+        "joinRequest_" + name,
+        "sent"
+    );
+
+    button.innerText =
+        "✓ Request Sent";
+
+    button.disabled = false;
+
+    button.style.background =
+        "#168c55";
+
+}
+
+
+// Check request status when page opens
+
+window.onload = function() {
+
+    checkRequest("Priya", "priyaJoinBtn");
+    checkRequest("Arun", "arunJoinBtn");
+    checkRequest("Divya", "divyaJoinBtn");
+
+};
+
+
+function checkRequest(name, buttonId) {
+
+    const status =
+        localStorage.getItem(
+            "joinRequest_" + name
+        );
+
+    const button =
+        document.getElementById(buttonId);
+
+
+    if (status === "sent") {
+
+        button.innerText =
+            "✓ Request Sent";
+
+        button.disabled = false;
+
+        button.style.background =
+            "#168c55";
+
+    } else {
+
+        button.innerText =
+            "Send Join Request";
+
+        button.disabled = false;
+
+        button.style.background =
+            "";
+    }
+
+}
+
+</script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
